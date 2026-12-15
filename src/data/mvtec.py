@@ -2,20 +2,22 @@
 from pathlib import Path
 from PIL import Image
 
+DEFAULT_ROOT = 'data/raw/mvtec_ad' if Path('data/raw/mvtec_ad').exists() else 'data/demo/mvtec_ad'
+
 CATEGORIES = ['bottle','cable','capsule','carpet','grid','hazelnut','leather','metal_nut','pill','screw','tile','toothbrush','transistor','wood','zipper']
 
-def root_dir(root='data/raw/mvtec_ad'):
+def root_dir(root=DEFAULT_ROOT):
     p=Path(root)
     if not p.exists(): raise FileNotFoundError(f'MVTec AD not found at {p}. Download and unpack the official dataset; see README.md.')
     return p
 
-def categories(root='data/raw/mvtec_ad'):
+def categories(root=DEFAULT_ROOT):
     p=root_dir(root)
     found=sorted(x.name for x in p.iterdir() if x.is_dir() and (x/'train'/'good').is_dir())
     if not found: raise ValueError(f'No MVTec categories found in {p}; expected <category>/train/good and test/good.')
     return found
 
-def samples(category, split, root='data/raw/mvtec_ad'):
+def samples(category, split, root=DEFAULT_ROOT):
     base=root_dir(root)/category/split
     if not base.is_dir(): raise FileNotFoundError(f'Missing split: {base}')
     result=[]

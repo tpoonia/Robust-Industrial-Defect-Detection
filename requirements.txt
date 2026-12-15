@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 # Python 3.11+ (Python 3.12 recommended). PyTorch/torchvision pair from the
 # current stable macOS-compatible release series; no CUDA build is requested.
 torch==2.15.0
