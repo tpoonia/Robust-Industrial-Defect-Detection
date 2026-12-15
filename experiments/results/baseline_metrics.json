@@ -1,0 +1,26 @@
+{
+  "category": "bottle",
+  "model": "PatchCore-ResNet50",
+  "test_images": 83,
+  "anomalous_images": 63,
+  "normal_images": 20,
+  "device": "cpu",
+  "threshold_source": "99th percentile of held-out normal calibration image scores; 99.5th percentile of calibration normal pixel scores",
+  "image_level": {
+    "image_level_auroc": 1.0,
+    "image_level_accuracy": 1.0,
+    "image_level_precision": 1.0,
+    "image_level_recall": 1.0,
+    "image_level_f1": 1.0,
+    "image_level_threshold": 20.411345291137692
+  },
+  "pixel_level": {
+    "pixel_level_auroc": 0.9848525620928765,
+    "pixel_level_pro_auc_fpr_0_30": 0.9540882493603458,
+    "pixel_threshold": 17.272107839584354,
+    "pixel_level_precision": 0.45500963177822557,
+    "pixel_level_recall": 0.9804697440073287,
+    "pixel_level_f1": 0.6215668225067023
+  },
+  "mAP": "not applicable: anomaly detection, no bounding-box detections"
+}

@@ -1,0 +1,6 @@
+split,category,image_count,readable_count,unreadable_count,dimensions,ground_truth_masks_found,ground_truth_masks_missing
+train,good,209,209,0,900x900:209,0,0
+test,broken_large,20,20,0,900x900:20,20,0
+test,broken_small,22,22,0,900x900:22,22,0
+test,contamination,21,21,0,900x900:21,21,0
+test,good,20,20,0,900x900:20,0,0

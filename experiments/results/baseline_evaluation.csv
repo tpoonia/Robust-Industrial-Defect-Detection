@@ -1,0 +1,13 @@
+level,metric,value
+image,image_level_auroc,1.0
+image,image_level_accuracy,1.0
+image,image_level_precision,1.0
+image,image_level_recall,1.0
+image,image_level_f1,1.0
+image,image_level_threshold,20.411345291137692
+pixel,pixel_level_auroc,0.9848525620928765
+pixel,pixel_level_pro_auc_fpr_0_30,0.9540882493603458
+pixel,pixel_threshold,17.272107839584354
+pixel,pixel_level_precision,0.45500963177822557
+pixel,pixel_level_recall,0.9804697440073287
+pixel,pixel_level_f1,0.6215668225067023

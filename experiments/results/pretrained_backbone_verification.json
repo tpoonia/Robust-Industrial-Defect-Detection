@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "weights": "ResNet50_Weights.IMAGENET1K_V2",
+  "weight_url": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+  "weight_file": "data/cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth",
+  "weight_size_bytes": 102540417,
+  "sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+  "sha256_prefix_verified": "11ad3fa6",
+  "sample_image": "data/raw/mvtec_ad/bottle/train/good/000.png",
+  "device": "cpu",
+  "feature_shape": [
+    1,
+    1536,
+    16,
+    16
+  ],
+  "feature_values_finite": true,
+  "seed": 42
+}

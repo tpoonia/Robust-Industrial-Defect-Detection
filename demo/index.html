@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory Vision · Lighting-Robust Defect Detection Demo</title>
+<style>
+:root{
+  --bg:#0b1117;--panel:#111a22;--panel2:#16212b;--line:#243341;--text:#e6edf3;--muted:#8b9bab;--dim:#5d6d7c;
+  --a:#f59e0b;--b:#22d3ee;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--accent:#60a5fa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.45 var(--sans);overflow:hidden}
+header{height:56px;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid var(--line);background:#0d151c}
+.logo{font-weight:700;letter-spacing:.3px;font-size:16px}.logo small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase}
+.spacer{flex:1}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{background:none;border:0;color:var(--muted);padding:6px 12px;border-radius:6px;font:600 12px var(--sans);cursor:pointer}
+.seg button.on{background:#25384a;color:var(--text)}
+.pill{font:600 11px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;gap:7px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.live i{background:var(--ok);box-shadow:0 0 8px var(--ok)}.pill.offline i{background:var(--warn)}
+main{display:grid;grid-template-columns:1fr 1fr;height:calc(100% - 56px)}
+main.op,main.eng{grid-template-columns:1fr}
+main.op #eng,main.eng #op{display:none}
+section.view{overflow:auto;padding:16px 18px 24px;min-width:0}
+#op{border-right:1px solid var(--line)}
+.vtitle{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.vtitle b{font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.vtitle span{color:var(--muted);font-size:12px}
+.tag{font:700 10px var(--mono);padding:2px 7px;border-radius:4px;letter-spacing:.5px}
+.tag.fe{background:#1d3a2c;color:var(--ok)}.tag.be{background:#1d2c45;color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.card h3 .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:5px 10px;border-radius:999px;font:500 12px var(--sans);cursor:pointer}
+.chip.on{border-color:var(--accent);background:#1b3048;color:#cfe3ff}
+.chip.hot::after{content:" ●";color:var(--bad);font-size:9px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+label.ctl{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+input[type=range]{accent-color:var(--accent);width:140px}
+.num{font:600 12px var(--mono);color:var(--text);min-width:34px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 14px;border-radius:8px;font:600 13px var(--sans);cursor:pointer}
+.btn.primary{background:#2563eb;border-color:#2563eb}.btn.primary:hover{background:#1d4ed8}
+.btn.run.on{background:#7c2d12;border-color:#c2410c}
+.btn:disabled{opacity:.5;cursor:default}
+.tray{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.thumb{position:relative;flex:0 0 auto;width:72px;cursor:pointer;border-radius:8px;overflow:hidden;border:2px solid transparent}
+.thumb img{width:72px;height:72px;display:block;background:#000}
+.thumb span{position:absolute;left:0;right:0;bottom:0;font:600 9px var(--mono);padding:2px 4px;background:rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb.good span{color:var(--ok)}.thumb.bad span{color:var(--bad)}
+.thumb.on{border-color:var(--accent)}
+.filters{display:flex;gap:6px;margin-bottom:8px}
+.stage{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:10px}
+.frame{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:1}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame .cap{position:absolute;left:8px;top:8px;font:600 10px var(--mono);background:rgba(0,0,0,.65);padding:3px 6px;border-radius:4px}
+.frame .rec{position:absolute;right:8px;top:8px;font:700 10px var(--mono);color:var(--bad)}
+.frame.empty{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px}
+.frame.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(96,165,250,.25) 50%,transparent 100%);background-size:100% 40%;background-repeat:no-repeat;animation:scan 1s linear infinite}
+@keyframes scan{from{background-position:0 -40%}to{background-position:0 140%}}
+.verdict{margin-top:8px;border-radius:8px;padding:8px 10px;border:1px solid var(--line);background:var(--panel2)}
+.verdict .v{font:800 20px var(--sans);letter-spacing:1px}
+.verdict.pass .v{color:var(--ok)}.verdict.reject .v{color:var(--bad)}
+.verdict .who{font:600 11px var(--mono)}
+.verdict .who.a{color:var(--a)}.verdict .who.b{color:var(--b)}
+.bar{position:relative;height:8px;border-radius:4px;background:#1f2c38;margin:8px 0 4px;overflow:visible}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.small{font:12px var(--mono);color:var(--muted)}
+.outcome{display:inline-block;margin-top:4px;font:700 11px var(--mono);padding:2px 6px;border-radius:4px}
+.outcome.good{background:#11392a;color:var(--ok)}.outcome.badc{background:#3f1717;color:var(--bad)}
+.gt{font:600 12px var(--mono)}
+table{width:100%;border-collapse:collapse;font:12px var(--mono)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+td.a{color:var(--a)}td.b{color:var(--b)}
+.legend{display:flex;gap:14px;font:12px var(--mono);color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* engineering */
+.pipe{display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.st{flex:1 1 0;min-width:96px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;position:relative;transition:border-color .2s,box-shadow .2s}
+.st+.arrow{display:none}
+.arrow{flex:0 0 14px;display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.st .n{font:600 11px var(--sans)}.st .d{font:10px var(--mono);color:var(--muted);margin-top:3px;min-height:26px}
+.st .t{font:600 11px var(--mono);margin-top:6px}.st .t .ta{color:var(--a)}.st .t .tb{color:var(--b)}
+.st.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 18px rgba(96,165,250,.35)}
+.st.done{border-color:#2d5b48}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.term{background:#05090d;border:1px solid var(--line);border-radius:8px;height:190px;overflow:auto;font:11px/1.55 var(--mono);padding:8px 10px}
+.term div{white-space:pre-wrap;word-break:break-word}
+.term .t{color:var(--dim)}.term .INFO{color:#9ecbff}.term .DEBUG{color:#6b7f90}.term .WARN{color:var(--warn)}.term .ERROR{color:var(--bad)}
+pre.json{margin:0;background:#05090d;border:1px solid var(--line);border-radius:8px;height:230px;overflow:auto;font:11px/1.5 var(--mono);padding:8px 10px;color:#c9d6e2;height:200px}
+.k{color:#7dd3fc}.s{color:#a7f3d0}.nn{color:#fcd34d}.bo{color:#f9a8d4}
+.reqline{font:11px var(--mono);color:var(--muted);margin-bottom:6px}
+.reqline b{color:var(--ok)}
+svg text{font-family:var(--mono)}
+.note{font-size:12px;color:var(--muted);border-left:3px solid var(--warn);padding:6px 10px;background:#1b1a12;border-radius:4px;margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}
+.kpi b{display:block;font:700 18px var(--mono);margin-top:2px}.kpi>div>span{font-size:11px;color:var(--muted)}
+@media (max-width:1100px){main{grid-template-columns:1fr;overflow:auto;height:auto}body{overflow:auto}#op{border-right:0;border-bottom:1px solid var(--line)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">◈ Factory Vision<small>Robust industrial defect detection under changing lighting</small></div>
+  <div class="spacer"></div>
+  <div class="seg" id="modeSeg">
+    <button data-m="split" class="on">Split view</button>
+    <button data-m="op">Frontend only</button>
+    <button data-m="eng">Backend only</button>
+  </div>
+  <div class="pill" id="status"><i></i><span>connecting…</span></div>
+</header>
+<main id="main">
+<!-- ======================= FRONTEND / OPERATOR ======================= -->
+<section class="view" id="op">
+  <div class="vtitle"><span class="tag fe">FRONTEND</span><b>Operator station</b><span>Bottle line · inspection camera 01</span></div>
+
+  <div class="card">
+    <h3>Line lighting <span class="r small" id="condHint"></span></h3>
+    <div class="chips" id="conds"></div>
+    <div class="row" style="margin-top:10px">
+      <label class="ctl">Severity <input type="range" id="sev" min="0" max="1" step="0.05" value="0.45"><span class="num" id="sevV">0.45</span></label>
+      <label class="ctl">Seed <span class="num" id="seedV">17</span> <button class="btn" id="dice" title="New random lighting pattern" style="padding:4px 8px">🎲</button></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="small" style="color:var(--muted)">Decision threshold</span>
+      <div class="seg" id="calSeg"><button data-k="clean" class="on">Clean-calibrated</button><button data-k="lighting_aware">Lighting-aware</button></div>
+      <span class="small" id="calHint"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Product tray <span class="r small" id="trayCount"></span></h3>
+    <div class="filters">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="good">Good</button>
+      <button class="chip" data-f="bad">Defective</button>
+    </div>
+    <div class="tray" id="tray"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" id="go">▶ Inspect bottle</button>
+      <button class="btn run" id="auto">⟳ Run line</button>
+      <label class="btn" id="upLbl" style="display:inline-block">⬆ Upload image<input type="file" id="up" accept="image/*" hidden></label>
+      <span class="small" id="latency"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Inspection result <span class="r gt" id="gt"></span></h3>
+    <div class="stage">
+      <div>
+        <div class="frame empty" id="camF">Select a bottle and press Inspect</div>
+        <div class="small" style="margin-top:6px" id="camCap">Camera feed after lighting change</div>
+      </div>
+      <div>
+        <div class="frame empty" id="heatA">Model A</div>
+        <div class="verdict" id="vA"><div class="who a">MODEL A · clean-trained</div><div class="v">—</div></div>
+      </div>
+      <div>
+        <div class="frame empty" id="heatB">Model B</div>
+        <div class="verdict" id="vB"><div class="who b">MODEL B · lighting-robust</div><div class="v">—</div></div>
+      </div>
+    </div>
+    <div class="legend"><span><b style="background:linear-gradient(90deg,#00f,#0ff,#ff0,#f00)"></b>anomaly distance (shared scale)</span><span><b style="background:#fff"></b>predicted defect region</span><span><b style="background:#ff3df0"></b>ground-truth defect (dataset mask)</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Shift tally <span class="small" id="tallyMode" style="text-transform:none;letter-spacing:0"></span><span class="r"><button class="btn" id="reset" style="padding:3px 8px;font-size:11px">Reset</button></span></h3>
+    <table>
+      <thead><tr><th></th><th>Inspected</th><th>Correct</th><th>Accuracy</th><th>False alarms</th><th>Missed defects</th></tr></thead>
+      <tbody id="tally"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================= BACKEND / ENGINEERING ======================= -->
+<section class="view" id="eng">
+  <div class="vtitle"><span class="tag be">BACKEND</span><b>Engineering console</b><span id="envLine">—</span></div>
+
+  <div class="card">
+    <h3>Inference pipeline <span class="r small">per-stage latency · <span style="color:var(--a)">A</span> / <span style="color:var(--b)">B</span></span></h3>
+    <div class="pipe" id="pipe"></div>
+  </div>
+
+  <div class="card"><h3>Server log <span class="r small" id="logN"></span></h3><div class="term" id="log"></div></div>
+  <div class="card"><h3>API request / response</h3><div class="reqline" id="req">—</div><pre class="json" id="json">// press Inspect to see the request/response</pre></div>
+
+  <div class="card">
+    <h3>Model registry</h3>
+    <table id="reg"></table>
+  </div>
+
+  <div class="card">
+    <h3>Research results · controlled experiment (83 test images × 12 lighting conditions) <span class="r small">click a bar to select</span></h3>
+    <div id="chart" style="max-width:860px;margin:0 auto"></div>
+    <div class="kpi" id="kpi" style="margin-top:10px"></div>
+    <div class="note" id="condNote"></div>
+    <h3 style="margin-top:14px">Threshold calibration · 2×2 at this condition <span class="r small">and across all 12 conditions</span></h3>
+    <table id="calTable"></table>
+  </div>
+</section>
+</main>
+
+<script>
+const OFF = window.OFFLINE || null;      // injected by demo/build_offline.py
+const $ = s => document.querySelector(s);
+const st = {mode:'split', cond:'clean', sev:.45, seed:17, sample:null, samples:[], filter:'all', busy:false, auto:null,
+            health:null, metrics:null, logSeq:0, live:false,
+            calib:'clean', last:null,
+            tally:{}};
+function blankTally(){return {baseline:{n:0,c:0,fa:0,md:0}, robust:{n:0,c:0,fa:0,md:0}}}
+st.tally={clean:blankTally(), lighting_aware:blankTally()};
+const PRETTY = {clean:'Clean',brightness_10:'Dim −10%',brightness_25:'Dim −25%',brightness_50:'Dim −50%',brightness_up:'Brighter',
+  overexposure:'Overexposed',underexposure:'Underexposed',gamma_variation:'Gamma shift',contrast_low:'Low contrast',
+  shadow:'Shadow',uneven_illumination:'Uneven light',combined:'Combined'};
+
+// ------------------------------------------------------------ api layer (live or offline replay)
+async function api(path, body){
+  if(st.live){
+    const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+    const j = await r.json(); if(!r.ok) throw new Error(j.error||r.status); return j;
+  }
+  if(path==='/api/health') return OFF.health;
+  if(path==='/api/samples') return OFF.samples;
+  if(path==='/api/metrics') return OFF.metrics;
+  if(path==='/api/inspect'){
+    const key = body.sample_id+'|'+body.condition;
+    const hit = OFF.cache[key];
+    if(!hit) throw new Error('This combination is not in the offline replay. Start demo/server.py for live inference.');
+    await new Promise(r=>setTimeout(r, 120 + hit.server_ms*0.6));
+    const res = JSON.parse(JSON.stringify(hit)); res.request_id = Math.random().toString(16).slice(2,10);
+    (hit._log||[]).forEach(l=>pushLog({...l, t:now(), msg:l.msg.replace(/\[[0-9a-f]{8}\]/, '['+res.request_id+']')}));
+    delete res._log; return res;
+  }
+}
+function now(){const d=new Date();return d.toTimeString().slice(0,8)+'.'+String(d.getMilliseconds()).padStart(3,'0')}
+
+// ------------------------------------------------------------ boot
+async function boot(){
+  try{
+    if(location.protocol.startsWith('http') && !OFF){ const r = await fetch('/api/health'); if(r.ok) st.live = true; }
+  }catch(e){}
+  if(!st.live && !OFF){ setStatus('offline','backend not reachable — run python demo/server.py'); return; }
+  setStatus(st.live?'live':'offline', st.live?'LIVE backend':'OFFLINE replay (recorded real inference)');
+  st.health = await api('/api/health');
+  st.samples = await api('/api/samples');
+  st.metrics = await api('/api/metrics');
+  $('#envLine').textContent = `torch ${st.health.torch} · device ${st.health.device} · ${st.samples.length} test images`;
+  if(!('lighting_image_threshold' in st.health.models.robust)) $('#calSeg').parentElement.style.display='none';
+  calHint(); renderConds(); renderTray(); renderRegistry(); renderPipe(); renderChart(); renderTally();
+  if(!st.live){ $('#sev').disabled = true; $('#dice').disabled = true; $('#upLbl').style.display='none';
+    pushLog({t:now(),level:'INFO',msg:'offline replay: responses below were recorded from the real backend (demo/server.py)'}); }
+  else pollLogs();
+  pick(st.samples.find(s=>s.defect_type!=='good')?.id || st.samples[0].id);
+}
+function setStatus(c,t){const p=$('#status');p.className='pill '+c;p.querySelector('span').textContent=t}
+
+// ------------------------------------------------------------ operator view
+function renderConds(){
+  const avail = OFF ? new Set(OFF.conditions) : null;
+  $('#conds').innerHTML = st.health.conditions.filter(c=>!avail||avail.has(c)).map(c=>
+    `<button class="chip ${c===st.cond?'on':''} ${['shadow','combined'].includes(c)?'hot':''}" data-c="${c}">${PRETTY[c]||c}</button>`).join('');
+  $('#conds').onclick = e=>{const c=e.target.dataset.c; if(!c) return; st.cond=c; renderConds(); renderChart(); if(st.sample) run();};
+  $('#condHint').textContent = '● = where the research found the biggest difference';
+}
+function renderTray(){
+  const list = st.samples.filter(s=> st.filter==='all' || (st.filter==='good' ? s.label===0 : s.label===1));
+  $('#trayCount').textContent = `${list.length} bottles`;
+  $('#tray').innerHTML = list.map(s=>`<div class="thumb ${s.label?'bad':'good'} ${s.id===st.sample?'on':''}" data-id="${s.id}">
+    <img loading="lazy" src="${s.thumb || '/api/thumb?id='+encodeURIComponent(s.id)}"><span>${s.label?s.defect_type.replace('_',' '):'good'} ${s.id.split('/')[1]}</span></div>`).join('');
+}
+$('#tray').onclick = e=>{const t=e.target.closest('.thumb'); if(t){pick(t.dataset.id); run();}};
+document.querySelectorAll('.filters .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.filter=b.dataset.f;renderTray();});
+function pick(id){st.sample=id; st.upload=null; document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('on',t.dataset.id===id));}
+$('#sev').oninput = e=>{st.sev=+e.target.value; $('#sevV').textContent=st.sev.toFixed(2)};
+$('#sev').onchange = ()=>st.sample&&run();
+$('#dice').onclick = ()=>{st.seed=Math.floor(Math.random()*9999); $('#seedV').textContent=st.seed; if(st.sample) run();};
+$('#go').onclick = ()=>run();
+$('#reset').onclick = ()=>{st.tally={clean:blankTally(), lighting_aware:blankTally()}; renderTally();};
+$('#calSeg').onclick = e=>{const k=e.target.dataset.k; if(!k) return; st.calib=k; document.querySelectorAll('#calSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); calHint(); renderTally(); renderChart(); if(st.last) showResult(st.last, st.lastRt, true);};
+function calHint(){const A=st.health.models.baseline,B=st.health.models.robust; const la=st.calib==='lighting_aware';
+  $('#calHint').textContent = la ? `A ${A.lighting_image_threshold?.toFixed(1)} · B ${B.lighting_image_threshold?.toFixed(1)} — set on held-out normals under lighting variants` : `A ${A.image_threshold.toFixed(1)} · B ${B.image_threshold.toFixed(1)} — set on clean held-out normals`;}
+$('#auto').onclick = ()=>{
+  if(st.auto){clearInterval(st.auto); st.auto=null; $('#auto').classList.remove('on'); $('#auto').textContent='⟳ Run line'; return;}
+  $('#auto').classList.add('on'); $('#auto').textContent='■ Stop line';
+  const step=()=>{ if(st.busy) return; const s=st.samples[Math.floor(Math.random()*st.samples.length)]; pick(s.id); run(); };
+  step(); st.auto=setInterval(step, 2600);
+};
+$('#up').onchange = e=>{const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{st.upload=r.result; st.sample=null; document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('on')); run();}; r.readAsDataURL(f); e.target.value='';};
+$('#modeSeg').onclick = e=>{const m=e.target.dataset.m; if(!m) return; document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); $('#main').className = m==='split'?'':m;};
+
+async function run(){
+  if(st.busy){st.pending=true; return;} st.busy=true; $('#go').disabled=true;
+  ['#camF','#heatA','#heatB'].forEach(s=>$(s).classList.add('busy'));
+  animatePipe();
+  const body = {sample_id:st.sample, condition:st.cond, severity:st.sev, seed:st.seed};
+  if(st.upload) body.upload = st.upload;
+  const t0 = performance.now();
+  try{
+    const r = await api('/api/inspect', body);
+    const rt = performance.now()-t0;
+    showResult(r, rt);
+  }catch(err){
+    pushLog({t:now(),level:'ERROR',msg:String(err.message||err)});
+    $('#latency').textContent = '⚠ '+(err.message||err);
+    stopPipe();
+  }finally{
+    st.busy=false; $('#go').disabled=false; ['#camF','#heatA','#heatB'].forEach(s=>$(s).classList.remove('busy'));
+    if(st.pending){st.pending=false; setTimeout(run,0);}
+  }
+}
+function frame(sel, src, cap, rec){const f=$(sel); f.classList.remove('empty'); f.innerHTML=`<img src="${src}"><div class="cap">${cap}</div>${rec?'<div class="rec">● REC</div>':''}`;}
+function showResult(r, rt, rerender){
+  st.last=r; st.lastRt=rt; const ck = (r.results[0].decisions||{})[st.calib] ? st.calib : 'clean';
+  frame('#camF', r.images.lit, `CAM01 · ${PRETTY[r.condition]}`, true);
+  $('#camCap').textContent = `${r.sample_id==='upload'?'uploaded image':r.sample_id} · lighting: ${PRETTY[r.condition]}${r.condition!=='clean'?` (severity ${(+r.severity).toFixed(2)}, seed ${r.seed})`:''}`;
+  frame('#heatA', r.images['heat_baseline_'+ck] || r.images.heat_baseline, 'anomaly map · A');
+  frame('#heatB', r.images['heat_robust_'+ck] || r.images.heat_robust, 'anomaly map · B');
+  const gt = r.ground_truth; $('#gt').innerHTML = gt==null ? 'ground truth: unknown (uploaded)' :
+     `ground truth: <span style="color:${gt?'var(--bad)':'var(--ok)'}">${gt?'DEFECTIVE · '+r.defect_type.replace('_',' '):'GOOD'}</span>`;
+  r.results.forEach(m0=>{
+    const m = {...m0, ...((m0.decisions||{})[ck]||{})};
+    const el = m.model==='baseline'?$('#vA'):$('#vB'); const col = m.model==='baseline'?'var(--a)':'var(--b)';
+    const max = Math.max(45, m.score*1.1); const pct = Math.min(100, m.score/max*100), tp = m.threshold/max*100;
+    el.className = 'verdict '+(m.decision==='PASS'?'pass':'reject');
+    el.innerHTML = `<div class="who ${m.model==='baseline'?'a':'b'}">${m.label.toUpperCase()}</div>
+      <div class="v">${m.decision==='PASS'?'✓ PASS':'✕ REJECT'}</div>
+      <div class="bar"><i style="width:${pct}%;background:${col}"></i><u style="left:${tp}%"></u></div>
+      <div class="small">score ${m.score.toFixed(2)} · ${ck==='lighting_aware'?'lighting-aware':'clean'} threshold ${m.threshold.toFixed(2)}</div>
+      ${m.outcome?`<span class="outcome ${m.correct?'good':'badc'}">${m.correct?'✓':'✕'} ${m.outcome}</span>`:''}`;
+    if(m.outcome && !rerender){for(const k of Object.keys(m0.decisions||{clean:1})){const d=(m0.decisions||{})[k]||m0; const t=st.tally[k][m.model]; t.n++; if(d.correct)t.c++; if(d.outcome==='false alarm')t.fa++; if(d.outcome==='missed defect')t.md++;}}
+  });
+  renderTally(); if(rerender){finishPipe(r); return;}
+  $('#latency').textContent = `round-trip ${rt.toFixed(0)} ms · server ${r.server_ms.toFixed(0)} ms`;
+  finishPipe(r); showJson(r, rt);
+}
+function renderTally(){
+  const row=(k,lab,cls)=>{const t=st.tally[st.calib][k];return `<tr><td class="${cls}">${lab}</td><td>${t.n}</td><td>${t.c}</td><td>${t.n?(100*t.c/t.n).toFixed(0)+'%':'—'}</td><td>${t.fa}</td><td>${t.md}</td></tr>`};
+  $('#tally').innerHTML = row('baseline','Model A · clean','a')+row('robust','Model B · robust','b');
+  $('#tallyMode').textContent = st.calib==='lighting_aware'?'at lighting-aware thresholds':'at clean-calibrated thresholds';
+}
+
+// ------------------------------------------------------------ engineering view
+const STAGES = [
+  ['lighting_ms','Lighting change','factory illumination shift'],
+  ['preprocess_ms','Preprocess','900² → 256² RGB tensor'],
+  ['feature_extraction_ms','ResNet-50 features','layer2+3 → 1536×16×16'],
+  ['knn_search_ms','Memory-bank kNN','256 patches vs ~4k normal vectors'],
+  ['scoring_ms','Score','top-1% patch distance'],
+  ['decision','Decision','score ≥ calibrated threshold?'],
+];
+function renderPipe(){
+  $('#pipe').innerHTML = STAGES.map((s,i)=>`${i?'<div class="arrow">→</div>':''}<div class="st" id="st${i}"><div class="n">${s[1]}</div><div class="d">${s[2]}</div><div class="t">—</div></div>`).join('');
+}
+let pipeTimer=null;
+function animatePipe(){ stopPipe(); let i=0; STAGES.forEach((_,k)=>{const e=$('#st'+k); e.classList.remove('active','done'); e.querySelector('.t').innerHTML='…';});
+  pipeTimer=setInterval(()=>{ STAGES.forEach((_,k)=>$('#st'+k).classList.toggle('active',k===i%STAGES.length)); i++; }, 110); }
+function stopPipe(){ if(pipeTimer) clearInterval(pipeTimer); pipeTimer=null; STAGES.forEach((_,k)=>$('#st'+k).classList.remove('active')); }
+function finishPipe(r){
+  stopPipe(); const ck=(r.results[0].decisions||{})[st.calib]?st.calib:'clean'; const A={...r.results[0],...((r.results[0].decisions||{})[ck]||{})}, B={...r.results[1],...((r.results[1].decisions||{})[ck]||{})};
+  STAGES.forEach((s,k)=>{const e=$('#st'+k); e.classList.add('done'); const t=e.querySelector('.t');
+    if(s[0]==='decision') t.innerHTML=`<span class="ta">${A.decision}</span> / <span class="tb">${B.decision}</span>`;
+    else if(s[0]==='lighting_ms'||s[0]==='preprocess_ms') t.innerHTML=`${A.timings[s[0]].toFixed(1)} ms <span class="small">(shared)</span>`;
+    else t.innerHTML=`<span class="ta">${A.timings[s[0]].toFixed(1)}</span> / <span class="tb">${B.timings[s[0]].toFixed(1)}</span> ms`;
+  });
+  const d=$('#st3 .d'); d.textContent = `256 patches × ${A.distance_comparisons/256|0} / ${B.distance_comparisons/256|0} vectors`;
+}
+function pushLog(l){
+  const box=$('#log'); const atBottom = box.scrollTop+box.clientHeight>=box.scrollHeight-20;
+  const div=document.createElement('div'); div.innerHTML=`<span class="t">${l.t}</span> <span class="${l.level}">${l.level.padEnd(5)}</span> ${esc(l.msg)}`;
+  box.appendChild(div); while(box.children.length>300) box.firstChild.remove();
+  if(atBottom) box.scrollTop=box.scrollHeight; $('#logN').textContent = box.children.length+' lines';
+}
+async function pollLogs(){
+  try{ const rows = await (await fetch('/api/logs?since='+st.logSeq)).json(); rows.forEach(r=>{pushLog(r); st.logSeq=r.seq;}); setStatus('live','LIVE backend'); }
+  catch(e){ setStatus('offline','backend disconnected'); }
+  setTimeout(pollLogs, 700);
+}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function showJson(r, rt){
+  const c = JSON.parse(JSON.stringify(r));
+  for(const k in c.images) c.images[k] = c.images[k].slice(0,38)+`… (${(c.images[k].length/1024).toFixed(0)} KB)`;
+  $('#req').innerHTML = `POST /api/inspect {sample_id:"${r.sample_id}", condition:"${r.condition}", severity:${r.severity}, seed:${r.seed}} → <b>200 OK</b> · ${rt.toFixed(0)} ms`;
+  $('#json').innerHTML = esc(JSON.stringify(c,null,2))
+    .replace(/(&quot;|")([^"]+)(&quot;|")(?=:)/g,'<span class="k">"$2"</span>')
+    .replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')
+    .replace(/: (-?\d+\.?\d*)/g,': <span class="nn">$1</span>')
+    .replace(/: (true|false|null)/g,': <span class="bo">$1</span>');
+}
+function renderRegistry(){
+  const A=st.health.models.baseline, B=st.health.models.robust;
+  const rows=[['Checkpoint',A.checkpoint.split('/').pop(),B.checkpoint.split('/').pop()],['Size',A.size_mb+' MB',B.size_mb+' MB'],
+    ['SHA-256 (prefix)',A.sha256,B.sha256],['Backbone','ResNet-50 (frozen, ImageNet V2)','ResNet-50 (frozen, ImageNet V2)'],
+    ['Training data',`${A.train_images} clean normal images`,`${B.train_images} clean + ${B.augmented_samples} lighting-augmented`],
+    ['Memory bank',`${A.memory_vectors} × ${A.feature_dim}`,`${B.memory_vectors} × ${B.feature_dim} (${B.clean_vectors} clean + ${B.augmented_vectors} aug)`],
+    ['Image threshold · clean-calibrated',A.image_threshold.toFixed(2),B.image_threshold.toFixed(2)],['Image threshold · lighting-aware',A.lighting_image_threshold?.toFixed(2)??'—',B.lighting_image_threshold?.toFixed(2)??'—'],['Pixel threshold (clean → lighting-aware)',`${A.pixel_threshold.toFixed(2)} → ${A.lighting_pixel_threshold?.toFixed(2)??'—'}`,`${B.pixel_threshold.toFixed(2)} → ${B.lighting_pixel_threshold?.toFixed(2)??'—'}`],
+    ['Calibrated on',`${A.calibration_images} held-out normals (99th pct)`,`${B.calibration_images} held-out normals (99th pct)`],
+    ['Fit time (CPU)',A.training_seconds+' s',B.training_seconds+' s']];
+  $('#reg').innerHTML = `<thead><tr><th></th><th style="color:var(--a)">Model A · clean</th><th style="color:var(--b)">Model B · robust</th></tr></thead>`+
+    rows.map(r=>`<tr><td>${r[0]}</td><td class="a">${r[1]}</td><td class="b">${r[2]}</td></tr>`).join('');
+}
+function renderCalTable(){
+  const C=st.metrics.calibration; const el=$('#calTable'); if(!C){el.innerHTML='<tr><td>Run scripts/calibrate_lighting_thresholds.py to add this comparison.</td></tr>';return;}
+  const g=(m,c)=>C.rows.find(r=>r.model===m&&r.calibration===c&&r.condition===st.cond);
+  const cfg=[['baseline','clean','A · clean threshold','a'],['baseline','lighting_aware','A · lighting-aware','a'],['robust','clean','B · clean threshold','b'],['robust','lighting_aware','B · lighting-aware','b']];
+  el.innerHTML='<thead><tr><th></th><th>Threshold</th><th>False alarms /20</th><th>Missed /63</th><th>Balanced acc.</th><th>All 12: false alarms /240</th><th>All 12: missed /756</th><th>Worst-condition bal. acc.</th></tr></thead>'+
+   cfg.map(([m,c,lab,cls])=>{const r=g(m,c), s=C.summary[m+'/'+c]; const on=c===st.calib;
+     return `<tr style="${on?'background:#16273a':''}"><td class="${cls}">${lab}</td><td>${r.image_threshold.toFixed(1)}</td><td>${r.false_alarms}</td><td>${r.missed_defects}</td><td>${r.balanced_accuracy.toFixed(3)}</td><td>${s.total_false_alarms}</td><td>${s.total_missed_defects}</td><td>${s.worst_balanced_accuracy.toFixed(3)}</td></tr>`}).join('');
+}
+function metric(model,cond){return st.metrics.rows.find(r=>r.model===model&&r.condition===cond)}
+function renderChart(){
+  if(!st.metrics) return;
+  const C=st.metrics.conditions, W=760, H=230, L=38, R=8, T=12, Bm=54, lo=.6, hi=1.0;
+  const bw=(W-L-R)/C.length, y=v=>T+(H-T-Bm)*(1-(v-lo)/(hi-lo));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  [.6,.7,.8,.9,1].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#243341"/><text x="${L-6}" y="${y(v)+3}" fill="#8b9bab" font-size="10" text-anchor="end">${v.toFixed(1)}</text>`);
+  C.forEach((c,i)=>{const x=L+i*bw, a=metric('baseline',c).image_auroc, b=metric('robust',c).image_auroc, sel=c===st.cond;
+    if(sel) s+=`<rect x="${x+1}" y="${T-6}" width="${bw-2}" height="${H-Bm-T+6}" fill="#1b3048" rx="4"/>`;
+    s+=`<g data-c="${c}" style="cursor:pointer"><rect x="${x}" y="${T}" width="${bw}" height="${H-T}" fill="transparent"/>
+      <rect x="${x+bw*.16}" y="${y(a)}" width="${bw*.32}" height="${y(lo)-y(a)}" fill="#f59e0b" rx="2"/>
+      <rect x="${x+bw*.52}" y="${y(b)}" width="${bw*.32}" height="${y(lo)-y(b)}" fill="#22d3ee" rx="2"/>
+      <text x="${x+bw/2}" y="${H-Bm+14}" fill="${sel?'#e6edf3':'#8b9bab'}" font-size="9.5" text-anchor="end" transform="rotate(-35 ${x+bw/2} ${H-Bm+14})">${PRETTY[c]}</text></g>`;});
+  s+=`<text x="${L}" y="${H-2}" fill="#8b9bab" font-size="10">image AUROC ·</text><rect x="${L+92}" y="${H-10}" width="9" height="9" fill="#f59e0b"/><text x="${L+105}" y="${H-2}" fill="#8b9bab" font-size="10">Model A</text><rect x="${L+160}" y="${H-10}" width="9" height="9" fill="#22d3ee"/><text x="${L+173}" y="${H-2}" fill="#8b9bab" font-size="10">Model B</text></svg>`;
+  $('#chart').innerHTML=s;
+  $('#chart').onclick=e=>{const g=e.target.closest('g[data-c]'); if(!g) return; const c=g.dataset.c; if(OFF && !OFF.conditions.includes(c)){st.cond=c;renderConds();renderChart();return;} st.cond=c; renderConds(); renderChart(); if(st.sample) run();};
+  const a=metric('baseline',st.cond), b=metric('robust',st.cond);
+  const CR=st.metrics.calibration, cr=(m)=>CR&&CR.rows.find(r=>r.model===m&&r.calibration===st.calib&&r.condition===st.cond);
+  const fa=m=>cr(m.model)?cr(m.model).false_alarms:m.confusion_matrix[0][1], md=m=>cr(m.model)?cr(m.model).missed_defects:m.confusion_matrix[1][0];
+  const thrLab = st.calib==='lighting_aware'?'lighting-aware thr.':'clean thr.';
+  $('#kpi').innerHTML = `
+    <div><span>Image AUROC · ${PRETTY[st.cond]}</span><b><span style="color:var(--a)">${a.image_auroc.toFixed(3)}</span> → <span style="color:var(--b)">${b.image_auroc.toFixed(3)}</span></b></div>
+    <div><span>Pixel AUROC</span><b><span style="color:var(--a)">${a.pixel_auroc.toFixed(3)}</span> → <span style="color:var(--b)">${b.pixel_auroc.toFixed(3)}</span></b></div>
+    <div><span>False alarms (of 20 good) · ${thrLab}</span><b><span style="color:var(--a)">${fa(a)}</span> → <span style="color:var(--b)">${fa(b)}</span></b></div>
+    <div><span>Missed defects (of 63) · ${thrLab}</span><b><span style="color:var(--a)">${md(a)}</span> → <span style="color:var(--b)">${md(b)}</span></b></div>`;
+  const notes = {
+    shadow:'Shadow: Model B ranks defects far better (AUROC 0.70 → 0.96), but at the clean-calibrated threshold both models reject all 20 good bottles. With the lighting-aware threshold Model B drops to 0 false alarms at the cost of 10 missed defects (mostly subtle contamination); Model A, recalibrated the same way, misses 51 of 63. Augmented memory and lighting-aware thresholds only work together.',
+    combined:'Combined lighting: AUROC improves 0.93 → 0.995; at the fixed threshold both models raise 3 false alarms and miss nothing.',
+    clean:'On clean images both models are perfect at ranking (AUROC 1.0). Model B costs one extra false alarm at its threshold — the price of a broader memory bank.'};
+  renderCalTable();
+  $('#condNote').textContent = notes[st.cond] || 'Under this condition both models stay near-perfect; differences are within one image. The large gaps appear under Shadow and Combined lighting.';
+}
+boot();
+</script>
+</body>
+</html>

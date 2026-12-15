@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "models": [
+    "Model A",
+    "Model B"
+  ],
+  "same_selected_test_images": true,
+  "seed": 310,
+  "visualizations": [
+    {
+      "condition": "clean",
+      "file": "visualization/comparisons/localization_clean.png",
+      "examples": 6,
+      "shared_heatmap_vmin": 0.0,
+      "shared_heatmap_vmax": 31.548418045043945
+    },
+    {
+      "condition": "shadow",
+      "file": "visualization/comparisons/localization_shadow.png",
+      "examples": 6,
+      "shared_heatmap_vmin": 0.0,
+      "shared_heatmap_vmax": 32.69833755493164
+    },
+    {
+      "condition": "combined",
+      "file": "visualization/comparisons/localization_combined.png",
+      "examples": 6,
+      "shared_heatmap_vmin": 0.0,
+      "shared_heatmap_vmax": 31.98891258239746
+    }
+  ]
+}

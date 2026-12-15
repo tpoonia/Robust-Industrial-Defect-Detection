@@ -1,0 +1,15 @@
+# Python 3.11+ (Python 3.12 recommended). PyTorch/torchvision pair from the
+# current stable macOS-compatible release series; no CUDA build is requested.
+torch==2.15.0
+torchvision==0.29.2
+numpy>=2.0,<3
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+scikit-learn>=1.5,<2
+scipy>=1.13,<2
+opencv-python-headless>=4.10,<5
+Pillow>=10.4,<13
+tqdm>=4.66,<5
+PyYAML>=6.0,<7
+streamlit>=1.40,<2
+imageio[ffmpeg]>=2.36,<3

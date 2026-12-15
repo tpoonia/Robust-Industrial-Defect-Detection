@@ -1,0 +1,24 @@
+flowchart TD
+  A[Official MVTec AD Bottle] --> B[Integrity validation]
+  B --> C[train/good only]
+  B --> D[Official test images and masks]
+  C --> E[Seeded train/calibration split]
+  E --> F[ImageNet ResNet-50 V2 frozen encoder]
+  F --> G[Layer 2 and 3 patch embeddings]
+  G --> H[Model A clean normal memory bank]
+  C --> I[Deterministic lighting transforms]
+  I --> J[Clean and transformed normal patch features]
+  F --> J
+  J --> K[Model B lighting-balanced memory bank]
+  H --> L[Fixed threshold calibration on normal holdout]
+  K --> M[Fixed threshold calibration on normal holdout]
+  D --> N[Same test files under controlled lighting]
+  L --> O[Model A inference and localization]
+  M --> P[Model B inference and localization]
+  N --> O
+  N --> P
+  O --> Q[Image/pixel AUROC, PRO, F1, timing]
+  P --> Q
+  Q --> R[Research visualizations and report]
+  Q --> S[Interactive dashboard and factory simulation]
+  R --> T[Result-driven MP4]

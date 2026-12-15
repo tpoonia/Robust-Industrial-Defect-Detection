@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "dataset_validation": "PASS",
+  "unit_tests": "8 passed",
+  "pretrained_weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+  "checkpoints": {
+    "baseline": {
+      "path": "models/baseline/bottle/patchcore_bottle.pt",
+      "sha256": "7c80395fb7982ec227058329d1a65b6d20225fdf6d26a7229f9725523011dd0a",
+      "load": "passed"
+    },
+    "robust": {
+      "path": "models/robust/bottle/patchcore_bottle_robust.pt",
+      "sha256": "2b169cb7dc64a029d2913d332cfa9e5079adf384872f3e466f27423f7f34ac78",
+      "load": "passed"
+    }
+  },
+  "direct_inference": [
+    {
+      "model": "baseline",
+      "image": "data/raw/mvtec_ad/bottle/test/good/000.png",
+      "score": 16.51032829284668,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "finite": true
+    },
+    {
+      "model": "robust",
+      "image": "data/raw/mvtec_ad/bottle/test/good/000.png",
+      "score": 17.06159782409668,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "finite": true
+    },
+    {
+      "model": "baseline",
+      "image": "data/raw/mvtec_ad/bottle/test/broken_small/000.png",
+      "score": 26.2066707611084,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "finite": true
+    },
+    {
+      "model": "robust",
+      "image": "data/raw/mvtec_ad/bottle/test/broken_small/000.png",
+      "score": 25.994871139526367,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "finite": true
+    }
+  ],
+  "comparison": {
+    "conditions": [
+      "clean",
+      "brightness_10",
+      "brightness_25",
+      "brightness_50",
+      "brightness_up",
+      "overexposure",
+      "underexposure",
+      "gamma_variation",
+      "contrast_low",
+      "shadow",
+      "uneven_illumination",
+      "combined"
+    ],
+    "result_rows": 24,
+    "same_test_files": true
+  },
+  "paired_visualizations": [
+    "visualization/comparisons/localization_clean.png",
+    "visualization/comparisons/localization_shadow.png",
+    "visualization/comparisons/localization_combined.png"
+  ],
+  "dashboard": "Streamlit AppTest passed genuine inference, compare mode, upload inference, augmentation lab, lighting/speed, next/pause/reset controls; local browser socket binding blocked by execution sandbox",
+  "mp4": {
+    "path": "visualization/simulation_video/research_simulation.mp4",
+    "fps": 24.0,
+    "duration_seconds": 16.0,
+    "frame_count": 384,
+    "frame_shape": [
+      1080,
+      1920,
+      3
+    ],
+    "file_size_bytes": 1000717,
+    "full_decode": "passed"
+  }
+}

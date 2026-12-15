@@ -1,0 +1,650 @@
+[
+  {
+    "model": "baseline",
+    "condition": "clean",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9905149819269798,
+    "pixel_pro_auc_fpr_0_30": 0.9722958764907607
+  },
+  {
+    "model": "robust",
+    "condition": "clean",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9904138705329002,
+    "pixel_pro_auc_fpr_0_30": 0.9720602666629857
+  },
+  {
+    "model": "baseline",
+    "condition": "clean",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973436781702779,
+    "pixel_pro_auc_fpr_0_30": 0.9832239321731999
+  },
+  {
+    "model": "robust",
+    "condition": "clean",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.997329677523035,
+    "pixel_pro_auc_fpr_0_30": 0.9826944224440892
+  },
+  {
+    "model": "baseline",
+    "condition": "clean",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9855497973463014,
+    "pixel_pro_auc_fpr_0_30": 0.9599419042875792
+  },
+  {
+    "model": "robust",
+    "condition": "clean",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9852723783343161,
+    "pixel_pro_auc_fpr_0_30": 0.9596716495478186
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_10",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9911739440761023,
+    "pixel_pro_auc_fpr_0_30": 0.9731227217590948
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_10",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9906080730228644,
+    "pixel_pro_auc_fpr_0_30": 0.972268883806748
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_10",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973558195652946,
+    "pixel_pro_auc_fpr_0_30": 0.9829875408424443
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_10",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973285197926629,
+    "pixel_pro_auc_fpr_0_30": 0.9822954495374522
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_10",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9850268501109654,
+    "pixel_pro_auc_fpr_0_30": 0.9585649686949771
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_10",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9848572359527861,
+    "pixel_pro_auc_fpr_0_30": 0.9585951627317822
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_25",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9914304626460834,
+    "pixel_pro_auc_fpr_0_30": 0.9734679073074304
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_25",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.990676065775331,
+    "pixel_pro_auc_fpr_0_30": 0.9724534430562634
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_25",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973796974756419,
+    "pixel_pro_auc_fpr_0_30": 0.9834090294296296
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_25",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973376391802902,
+    "pixel_pro_auc_fpr_0_30": 0.9825022368298962
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_25",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.984433755703352,
+    "pixel_pro_auc_fpr_0_30": 0.9574620459028192
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_25",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9843814813129941,
+    "pixel_pro_auc_fpr_0_30": 0.9577853441618299
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_50",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9914899825358007,
+    "pixel_pro_auc_fpr_0_30": 0.9732930965071213
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_50",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9904323700253664,
+    "pixel_pro_auc_fpr_0_30": 0.9718170227257233
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_50",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973972004527846,
+    "pixel_pro_auc_fpr_0_30": 0.9831553460851652
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_50",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973409387448203,
+    "pixel_pro_auc_fpr_0_30": 0.9816548680139614
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_50",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9829887787952023,
+    "pixel_pro_auc_fpr_0_30": 0.9540022341683104
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_50",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.9976190476190476,
+    "pixel_auroc": 0.98342848276109,
+    "pixel_pro_auc_fpr_0_30": 0.9555578720435373
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_up",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9901870915921036,
+    "pixel_pro_auc_fpr_0_30": 0.9716016627126886
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_up",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9899797214790858,
+    "pixel_pro_auc_fpr_0_30": 0.9712753136568885
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_up",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9974311777353846,
+    "pixel_pro_auc_fpr_0_30": 0.9824901114482473
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_up",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9974290933274172,
+    "pixel_pro_auc_fpr_0_30": 0.9828481420813922
+  },
+  {
+    "model": "baseline",
+    "condition": "brightness_up",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9859895825296281,
+    "pixel_pro_auc_fpr_0_30": 0.9609170174922564
+  },
+  {
+    "model": "robust",
+    "condition": "brightness_up",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9856096264842297,
+    "pixel_pro_auc_fpr_0_30": 0.9603403735609131
+  },
+  {
+    "model": "baseline",
+    "condition": "overexposure",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9903894770271926,
+    "pixel_pro_auc_fpr_0_30": 0.971896223276868
+  },
+  {
+    "model": "robust",
+    "condition": "overexposure",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9901082741197176,
+    "pixel_pro_auc_fpr_0_30": 0.9714396006001005
+  },
+  {
+    "model": "baseline",
+    "condition": "overexposure",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9974949050067584,
+    "pixel_pro_auc_fpr_0_30": 0.9830043525509502
+  },
+  {
+    "model": "robust",
+    "condition": "overexposure",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9975095854699235,
+    "pixel_pro_auc_fpr_0_30": 0.9832905741895159
+  },
+  {
+    "model": "baseline",
+    "condition": "overexposure",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9857865775470186,
+    "pixel_pro_auc_fpr_0_30": 0.9605240631535255
+  },
+  {
+    "model": "robust",
+    "condition": "overexposure",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9854692360429218,
+    "pixel_pro_auc_fpr_0_30": 0.9600753318430391
+  },
+  {
+    "model": "baseline",
+    "condition": "underexposure",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.991514654014253,
+    "pixel_pro_auc_fpr_0_30": 0.9734235807635132
+  },
+  {
+    "model": "robust",
+    "condition": "underexposure",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9905675132102254,
+    "pixel_pro_auc_fpr_0_30": 0.9720378603399948
+  },
+  {
+    "model": "baseline",
+    "condition": "underexposure",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9974151981340256,
+    "pixel_pro_auc_fpr_0_30": 0.9829707423238099
+  },
+  {
+    "model": "robust",
+    "condition": "underexposure",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.997361642318129,
+    "pixel_pro_auc_fpr_0_30": 0.9817214493690148
+  },
+  {
+    "model": "baseline",
+    "condition": "underexposure",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9838257732763567,
+    "pixel_pro_auc_fpr_0_30": 0.9558633866413735
+  },
+  {
+    "model": "robust",
+    "condition": "underexposure",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.9976190476190476,
+    "pixel_auroc": 0.9839129042710374,
+    "pixel_pro_auc_fpr_0_30": 0.9565105977255508
+  },
+  {
+    "model": "baseline",
+    "condition": "gamma_variation",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9902560256544302,
+    "pixel_pro_auc_fpr_0_30": 0.9715453484205883
+  },
+  {
+    "model": "robust",
+    "condition": "gamma_variation",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9902356861987525,
+    "pixel_pro_auc_fpr_0_30": 0.9715138696138514
+  },
+  {
+    "model": "baseline",
+    "condition": "gamma_variation",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.997220121037938,
+    "pixel_pro_auc_fpr_0_30": 0.9829986526842927
+  },
+  {
+    "model": "robust",
+    "condition": "gamma_variation",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9972024342302097,
+    "pixel_pro_auc_fpr_0_30": 0.9828427496999589
+  },
+  {
+    "model": "baseline",
+    "condition": "gamma_variation",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9847656795471097,
+    "pixel_pro_auc_fpr_0_30": 0.9581394068043888
+  },
+  {
+    "model": "robust",
+    "condition": "gamma_variation",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9845265054190705,
+    "pixel_pro_auc_fpr_0_30": 0.9579461725354831
+  },
+  {
+    "model": "baseline",
+    "condition": "contrast_low",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9910702686836904,
+    "pixel_pro_auc_fpr_0_30": 0.9729404844105577
+  },
+  {
+    "model": "robust",
+    "condition": "contrast_low",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9904575865414491,
+    "pixel_pro_auc_fpr_0_30": 0.9721145355971854
+  },
+  {
+    "model": "baseline",
+    "condition": "contrast_low",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973756942649895,
+    "pixel_pro_auc_fpr_0_30": 0.9827248574655606
+  },
+  {
+    "model": "robust",
+    "condition": "contrast_low",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973607799737265,
+    "pixel_pro_auc_fpr_0_30": 0.9821043891626299
+  },
+  {
+    "model": "baseline",
+    "condition": "contrast_low",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9846071090517935,
+    "pixel_pro_auc_fpr_0_30": 0.957927145553989
+  },
+  {
+    "model": "robust",
+    "condition": "contrast_low",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.9976190476190476,
+    "pixel_auroc": 0.9844080082028038,
+    "pixel_pro_auc_fpr_0_30": 0.9581015626493649
+  },
+  {
+    "model": "baseline",
+    "condition": "shadow",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 0.81,
+    "pixel_auroc": 0.9662140185445292,
+    "pixel_pro_auc_fpr_0_30": 0.890698931330393
+  },
+  {
+    "model": "robust",
+    "condition": "shadow",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9864042237240407,
+    "pixel_pro_auc_fpr_0_30": 0.9626728148470434
+  },
+  {
+    "model": "baseline",
+    "condition": "shadow",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 0.65,
+    "pixel_auroc": 0.975890926025952,
+    "pixel_pro_auc_fpr_0_30": 0.889731459859377
+  },
+  {
+    "model": "robust",
+    "condition": "shadow",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 0.9931818181818182,
+    "pixel_auroc": 0.9953799285855944,
+    "pixel_pro_auc_fpr_0_30": 0.962913126492651
+  },
+  {
+    "model": "baseline",
+    "condition": "shadow",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.6595238095238095,
+    "pixel_auroc": 0.9270543276327898,
+    "pixel_pro_auc_fpr_0_30": 0.7944800703146475
+  },
+  {
+    "model": "robust",
+    "condition": "shadow",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.8785714285714287,
+    "pixel_auroc": 0.9685564086378409,
+    "pixel_pro_auc_fpr_0_30": 0.9199577787841275
+  },
+  {
+    "model": "baseline",
+    "condition": "uneven_illumination",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9909924636858015,
+    "pixel_pro_auc_fpr_0_30": 0.9728858097902578
+  },
+  {
+    "model": "robust",
+    "condition": "uneven_illumination",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9906251998700923,
+    "pixel_pro_auc_fpr_0_30": 0.972280668352172
+  },
+  {
+    "model": "baseline",
+    "condition": "uneven_illumination",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9973464659238814,
+    "pixel_pro_auc_fpr_0_30": 0.9832884524520421
+  },
+  {
+    "model": "robust",
+    "condition": "uneven_illumination",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.997334234959031,
+    "pixel_pro_auc_fpr_0_30": 0.9828829363137813
+  },
+  {
+    "model": "baseline",
+    "condition": "uneven_illumination",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.985571937321782,
+    "pixel_pro_auc_fpr_0_30": 0.9601081547338496
+  },
+  {
+    "model": "robust",
+    "condition": "uneven_illumination",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9853419056972732,
+    "pixel_pro_auc_fpr_0_30": 0.9599637689035064
+  },
+  {
+    "model": "baseline",
+    "condition": "combined",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 0.9475,
+    "pixel_auroc": 0.9857312141141421,
+    "pixel_pro_auc_fpr_0_30": 0.9530459988237929
+  },
+  {
+    "model": "robust",
+    "condition": "combined",
+    "defect_type": "broken_large",
+    "n_images": 40,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9893986162950785,
+    "pixel_pro_auc_fpr_0_30": 0.968469378642014
+  },
+  {
+    "model": "baseline",
+    "condition": "combined",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 0.9318181818181818,
+    "pixel_auroc": 0.9927815504168714,
+    "pixel_pro_auc_fpr_0_30": 0.9640164026716355
+  },
+  {
+    "model": "robust",
+    "condition": "combined",
+    "defect_type": "broken_small",
+    "n_images": 42,
+    "image_auroc": 1.0,
+    "pixel_auroc": 0.9967073763932014,
+    "pixel_pro_auc_fpr_0_30": 0.9772749645686881
+  },
+  {
+    "model": "baseline",
+    "condition": "combined",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.9214285714285714,
+    "pixel_auroc": 0.9751296407176154,
+    "pixel_pro_auc_fpr_0_30": 0.9295484744660937
+  },
+  {
+    "model": "robust",
+    "condition": "combined",
+    "defect_type": "contamination",
+    "n_images": 41,
+    "image_auroc": 0.9857142857142858,
+    "pixel_auroc": 0.9816695495120227,
+    "pixel_pro_auc_fpr_0_30": 0.9504599690565687
+  }
+]

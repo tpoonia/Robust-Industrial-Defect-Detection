@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "num_images": 3,
+  "num_inference_cases": 12,
+  "checkpoint": "models/robust/bottle/patchcore_bottle_robust.pt",
+  "cases": [
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/000.png",
+      "actual_label": 1,
+      "condition": "clean",
+      "score": 35.43450164794922,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/000.png",
+      "actual_label": 1,
+      "condition": "brightness_down",
+      "score": 35.47359848022461,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/000.png",
+      "actual_label": 1,
+      "condition": "shadow_soft",
+      "score": 35.688819885253906,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/000.png",
+      "actual_label": 1,
+      "condition": "overexposure",
+      "score": 36.01758575439453,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/001.png",
+      "actual_label": 1,
+      "condition": "clean",
+      "score": 34.45586013793945,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/001.png",
+      "actual_label": 1,
+      "condition": "brightness_down",
+      "score": 33.91974639892578,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/001.png",
+      "actual_label": 1,
+      "condition": "shadow_soft",
+      "score": 34.24143600463867,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/001.png",
+      "actual_label": 1,
+      "condition": "overexposure",
+      "score": 34.36540603637695,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/002.png",
+      "actual_label": 1,
+      "condition": "clean",
+      "score": 33.86470413208008,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/002.png",
+      "actual_label": 1,
+      "condition": "brightness_down",
+      "score": 33.67781448364258,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/002.png",
+      "actual_label": 1,
+      "condition": "shadow_soft",
+      "score": 33.97631072998047,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    },
+    {
+      "image": "data/raw/mvtec_ad/bottle/test/broken_large/002.png",
+      "actual_label": 1,
+      "condition": "overexposure",
+      "score": 34.43869400024414,
+      "map_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "reproducible": true
+    }
+  ]
+}

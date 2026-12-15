@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+
+# Dataset (MVTec AD license: do not redistribute) and downloaded weights
+data/raw/
+data/cache/
+
+# Local agent tooling (symlinks into .venv)
+.claude/
+.agents/
