@@ -12,5 +12,6 @@ opencv-python-headless>=4.10,<5
 Pillow>=10.4,<13
 tqdm>=4.66,<5
 PyYAML>=6.0,<7
-streamlit>=1.40,<2
+streamlit>=1.50,<2
 imageio[ffmpeg]>=2.36,<3
+plotly>=5.22,<8
