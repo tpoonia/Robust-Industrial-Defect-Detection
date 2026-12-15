@@ -44,6 +44,7 @@ canvas{display:block;width:100%;height:100%;outline:none}
 #light{color:#fff}
 .row{margin-top:8px}
 .g{color:#2DD4BF}.r{color:#F43F5E}
+@media (max-width:640px){.tr{display:none}.bl{display:none}.hud{font-size:10px}}
 #fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#8A9BB0;font-size:14px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@__V__/build/three.module.min.js",
